@@ -18,7 +18,7 @@ from telegram.ext import (
 )
 
 from .config import Config
-from .agents import Agent
+from .agents import Agent, BaseAgent
 
 logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -29,10 +29,10 @@ log = logging.getLogger("tara-bot")
 
 # ── In-memory sessions ───────────────────────────────────────────────
 
-sessions: dict[int, Agent] = {}
+sessions: dict[int, BaseAgent] = {}
 
 
-def get_agent(user_id: int) -> Agent:
+def get_agent(user_id: int) -> BaseAgent:
     """Get or create an agent session for a user."""
     if user_id not in sessions:
         sessions[user_id] = Agent()
